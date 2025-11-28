@@ -1,0 +1,347 @@
+:root {
+  --color-bg: #ffffff;
+  --color-text: #333333;
+  --color-primary: #ff6b35;
+  /* Orange */
+  --color-secondary: #ff9f1c;
+  /* Lighter Orange */
+  --color-accent: #ffbf69;
+  /* Pale Orange */
+  --color-card-bg: #ffffff;
+  --color-border: #e5e7eb;
+  --color-text-muted: #6b7280;
+  --color-input-bg: #f3f4f6;
+  --color-navbar-bg: rgba(255, 255, 255, 0.95);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --font-main: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+[data-theme='dark'] {
+  --color-bg: #1a1a1a;
+  --color-text: #f3f4f6;
+  --color-card-bg: #2d2d2d;
+  --color-border: #404040;
+  --color-text-muted: #9ca3af;
+  --color-input-bg: #3d3d3d;
+  --color-navbar-bg: rgba(26, 26, 26, 0.95);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+/* Utility classes */
+.container {
+  max-width: 600px;
+  /* Constrain for app-like feel */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Mobile utilities */
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
+/* Webapp scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* Responsive Sidebar */
+@media (min-width: 1200px) {
+  .sidebar {
+    display: block !important;
+  }
+
+  .desktop-only {
+    display: block;
+  }
+
+  .main-feed {
+    grid-column: span 6 !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .left-sidebar {
+    display: block !important;
+    grid-column: span 4 !important;
+  }
+
+  .right-sidebar {
+    display: none !important;
+  }
+
+  .main-feed {
+    grid-column: span 8 !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    display: none !important;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .main-feed {
+    grid-column: span 12 !important;
+  }
+}
+
+/* Tablet and Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .container {
+    max-width: 100%;
+    padding: 0 15px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  /* Make buttons touch-friendly */
+  button {
+    min-height: 44px;
+  }
+
+  /* Profile page mobile adjustments */
+  .profile-content {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* DatePlanner responsive grid */
+  .date-types-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Freeshop mobile layout */
+  .freeshop-layout {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .freeshop-sidebar {
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  .freeshop-items-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+  }
+
+  /* Profile page mobile layout */
+  .profile-main-grid {
+    grid-template-columns: 1fr !important;
+    padding: 10px !important;
+  }
+
+  .profile-content-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .profile-cover {
+    height: 200px !important;
+    border-radius: 0 !important;
+  }
+
+  /* Profile avatar - smaller on tablets */
+  .profile-avatar {
+    width: 120px !important;
+    height: 120px !important;
+    margin-top: -60px !important;
+    font-size: 3rem !important;
+  }
+
+  /* Profile header - stack vertically on mobile */
+  .profile-header-container {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .profile-name-section {
+    padding-top: 0 !important;
+  }
+
+  /* Profile name - smaller font on mobile */
+  .profile-name {
+    font-size: 1.5rem !important;
+  }
+
+  /* Profile action buttons - smaller on mobile */
+  .profile-header-actions button {
+    padding: 8px 16px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* Settings page - stack sidebar and content */
+  .settings-container {
+    grid-template-columns: 1fr !important;
+  }
+
+  .settings-sidebar {
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  /* Login page - stack columns on mobile */
+  .login-container {
+    grid-template-columns: 1fr !important;
+  }
+
+  .login-branding {
+    min-height: 300px !important;
+    padding: 40px 20px !important;
+  }
+
+  .login-form-container {
+    padding: 40px 20px !important;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  /* Adjust font sizes for small screens */
+  h1 {
+    font-size: 1.75rem !important;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  h3 {
+    font-size: 1.25rem !important;
+  }
+
+  /* DatePlanner - single column on very small screens */
+  .date-types-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /*  Profile header adjustments */
+  .profile-header-actions {
+    flex-direction: column !important;
+    width: 100%;
+  }
+
+  /* Freeshop single column on very small screens */
+  .freeshop-items-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Profile cover photo - even smaller on phones */
+  .profile-cover {
+    height: 150px !important;
+  }
+
+  /* Profile avatar - even smaller on phones */
+  .profile-avatar {
+    width: 100px !important;
+    height: 100px !important;
+    margin-top: -50px !important;
+    font-size: 2.5rem !important;
+  }
+}

@@ -1,0 +1,319 @@
+import React, { useState } from 'react'
+import Navbar from '../components/Navbar'
+import Button from '../components/Button'
+import EventWidget from '../components/EventWidget'
+import FreeshopWidget from '../components/FreeshopWidget'
+import AdsWidget from '../components/AdsWidget'
+import CreatePostWidget from '../components/CreatePostWidget'
+import OnlineIndicator from '../components/OnlineIndicator'
+import { Heart, X, Plus, Sparkles, Image, BarChart2, HelpCircle, CheckCircle, Star } from 'lucide-react'
+
+const mockWishes = [
+    {
+        id: 1,
+        type: 'wish',
+        user: 'Elena',
+        age: 24,
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80',
+        wish: 'I wish to find someone who loves jazz as much as I do and go to the Blue Note tonight.',
+        time: '2h ago',
+        tags: ['Jazz', 'Nightlife']
+    },
+    {
+        id: 2,
+        type: 'wish',
+        user: 'Marcus',
+        age: 28,
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80',
+        wish: 'I wish to go for a sunset run in Central Park and grab a smoothie afterwards.',
+        time: '4h ago',
+        tags: ['Fitness', 'Outdoors']
+    },
+    {
+        id: 3,
+        type: 'wish',
+        user: 'Sophia',
+        age: 26,
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80',
+        wish: 'I wish to try that new sushi place downtown. Who\'s hungry?',
+        time: '5h ago',
+        tags: ['Foodie', 'Sushi']
+    }
+]
+
+const Home = () => {
+    const [wishes, setWishes] = useState(mockWishes)
+    const [starCredits, setStarCredits] = useState(500)
+
+    const handleGrant = (id) => {
+        if (starCredits < 100) {
+            alert('Insufficient star credits! You need 100 credits to grant a wish. Visit the Wallet to purchase more.')
+            return
+        }
+        setStarCredits(prev => prev - 100)
+        alert(`You granted ${wishes.find(w => w.id === id).user}'s wish! It's a match! (100 star credits used)`)
+        setWishes(prev => prev.filter(w => w.id !== id))
+    }
+
+    const handleIgnore = (id) => {
+        setWishes(prev => prev.filter(w => w.id !== id))
+    }
+
+    const handlePost = (newPost) => {
+        setWishes(prev => [newPost, ...(prev || [])])
+    }
+
+    const handleVote = (postId, optionIndex) => {
+        setWishes(prev => prev.map(post => {
+            if (post.id === postId && post.type === 'poll') {
+                const newOptions = [...post.options]
+                newOptions[optionIndex].votes += 1
+                return { ...post, options: newOptions, voted: true }
+            }
+            return post
+        }))
+    }
+
+    const handleQuizAnswer = (postId, optionIndex) => {
+        setWishes(prev => prev.map(post => {
+            if (post.id === postId && post.type === 'quiz') {
+                return { ...post, selectedAnswer: optionIndex, answered: true }
+            }
+            return post
+        }))
+    }
+
+    return (
+        <>
+            <Navbar starCredits={starCredits} />
+
+            <div className="container" style={{ paddingBottom: '100px', maxWidth: '1400px', margin: '0 auto' }}>
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(12, 1fr)',
+                    gap: '2rem',
+                    marginTop: '8rem'
+                }}>
+
+
+                    {/* Left Sidebar (Event Widget) */}
+                    <div className="sidebar left-sidebar" style={{
+                        gridColumn: 'span 3',
+                        position: 'sticky',
+                        top: '100px',
+                        height: 'calc(100vh - 120px)',
+                        overflowY: 'auto',
+                        paddingRight: '10px' // Space for scrollbar
+                    }}>
+                        <div className="desktop-only">
+                            <EventWidget />
+                            <FreeshopWidget />
+                        </div>
+                    </div>
+
+                    {/* Main Feed */}
+                    <div style={{ gridColumn: 'span 6', maxWidth: '600px', margin: '0 auto', width: '100%' }} className="main-feed">
+                        <div style={{ marginBottom: '2rem' }}>
+
+
+                            {/* Create Post Widget */}
+                            <CreatePostWidget onPost={handlePost} />
+                        </div>
+
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                            {wishes.map(post => {
+                                // Handle both mock data and real database posts
+                                const displayName = post.user || 'Anonymous'
+                                const displayAge = post.age || ''
+                                const displayAvatar = post.avatar || 'https://via.placeholder.com/50'
+                                const displayTime = post.time || 'Just now'
+                                const displayContent = post.wish || post.content || ''
+                                const displayImage = post.image || post.image_url
+                                const displayTags = post.tags || []
+                                const displayQuestion = post.question || post.content
+                                const displayOptions = post.options || post.poll_options || post.quiz_options || []
+
+                                return (
+                                    <div key={post.id} style={{
+                                        background: 'var(--color-card-bg)',
+                                        borderRadius: '20px',
+                                                </p>
+                        {displayImage && (
+                            <div style={{ marginBottom: '1.5rem' }}>
+                                <img src={displayImage} alt="Wish attachment" style={{ width: '100%', borderRadius: '12px', objectFit: 'cover' }} />
+                            </div>
+                        )}
+                    </>
+                                        )}
+
+                    {post.type === 'poll' && (
+                        <div style={{ marginBottom: '1.5rem' }}>
+                            <p style={{ fontSize: '1.1rem', fontWeight: '600', marginBottom: '1rem', color: 'var(--color-text)' }}>{displayQuestion}</p>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                                {displayOptions.map((option, idx) => {
+                                    const optionText = typeof option === 'string' ? option : option.text
+                                    const optionVotes = typeof option === 'object' ? option.votes || 0 : 0
+                                    const totalVotes = displayOptions.reduce((acc, curr) => acc + (typeof curr === 'object' ? curr.votes || 0 : 0), 0)
+                                    const percentage = totalVotes === 0 ? 0 : Math.round((optionVotes / totalVotes) * 100)
+                                    return (
+                                        <div key={idx}
+                                            onClick={() => !post.voted && handleVote(post.id, idx)}
+                                            style={{
+                                                padding: '10px',
+                                                borderRadius: '8px',
+                                                background: '#f3f4f6',
+                                                cursor: post.voted ? 'default' : 'pointer',
+                                                position: 'relative',
+                                                overflow: 'hidden'
+                                            }}
+                                        >
+                                            <div style={{
+                                                position: 'absolute',
+                                                top: 0,
+                                                left: 0,
+                                                height: '100%',
+                                                width: `${percentage}%`,
+                                                background: 'rgba(66, 153, 225, 0.2)',
+                                                transition: 'width 0.5s ease'
+                                            }}></div>
+                                            <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', zIndex: 1 }}>
+                                                <span>{optionText}</span>
+                                                {post.voted && <span>{percentage}%</span>}
+                                            </div>
+                                        </div>
+                                    )
+                                })}
+                            </div>
+                            {post.voted && <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginTop: '0.5rem' }}>{displayOptions.reduce((acc, curr) => acc + (typeof curr === 'object' ? curr.votes || 0 : 0), 0)} votes</p>}
+                        </div>
+                    )}
+
+                    {post.type === 'quiz' && (
+                        <div style={{ marginBottom: '1.5rem' }}>
+                            <p style={{ fontSize: '1.1rem', fontWeight: '600', marginBottom: '1rem', color: 'var(--color-text)' }}>{displayQuestion}</p>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                                {displayOptions.map((option, idx) => {
+                                    const optionText = typeof option === 'string' ? option : option.text || option
+                                    let bg = '#f3f4f6'
+                                    let color = 'inherit'
+                                    if (post.answered) {
+                                        const correctAnswerIdx = post.correctAnswer !== undefined ? post.correctAnswer : post.correct_answer
+                                        if (idx === correctAnswerIdx) {
+                                            bg = '#c6f6d5' // Green
+                                            color = '#22543d'
+                                        } else if (idx === post.selectedAnswer) {
+                                            bg = '#fed7d7' // Red
+                                            color = '#742a2a'
+                                        }
+                                    }
+                                    return (
+                                        <div key={idx}
+                                            onClick={() => !post.answered && handleQuizAnswer(post.id, idx)}
+                                            style={{
+                                                padding: '10px',
+                                                borderRadius: '8px',
+                                                background: bg,
+                                                color: color,
+                                                cursor: post.answered ? 'default' : 'pointer',
+                                                display: 'flex',
+                                                justifyContent: 'space-between',
+                                                alignItems: 'center'
+                                            }}
+                                        >
+                                            <span>{optionText}</span>
+                                            {post.answered && idx === (post.correctAnswer !== undefined ? post.correctAnswer : post.correct_answer) && <CheckCircle size={16} />}
+                                        </div>
+                                    )
+                                })}
+                            </div>
+                        </div>
+                    )}
+
+                    {displayTags.length > 0 && (
+                        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem' }}>
+                            {displayTags.map((tag, i) => (
+                                <span key={i} style={{
+                                    fontSize: '0.8rem',
+                                    background: '#f3f4f6',
+                                    padding: '4px 12px',
+                                    borderRadius: '12px',
+                                    color: 'var(--color-text-muted)'
+                                }}>#{tag}</span>
+                            ))}
+                        </div>
+                    )}
+
+                    <div style={{ display: 'flex', gap: '1rem', borderTop: '1px solid var(--color-border)', paddingTop: '1rem' }}>
+                        <button
+                            onClick={() => handleIgnore(post.id)}
+                            style={{
+                                flex: 1,
+                                padding: '10px',
+                                background: 'transparent',
+                                border: '1px solid var(--color-border)',
+                                borderRadius: '12px',
+                                color: 'var(--color-text-muted)',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '0.5rem',
+                                transition: 'all 0.2s ease'
+                            }}
+                            onMouseOver={(e) => e.currentTarget.style.background = '#f3f4f6'}
+                            onMouseOut={(e) => e.currentTarget.style.background = 'transparent'}
+                        >
+                            <X size={18} /> Ignore
+                        </button>
+                        <button
+                            onClick={() => handleGrant(post.id)}
+                            style={{
+                                flex: 1,
+                                padding: '10px',
+                                background: 'linear-gradient(135deg, var(--color-primary), var(--color-secondary))',
+                                border: 'none',
+                                borderRadius: '12px',
+                                color: 'white',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '0.5rem',
+                                fontWeight: '600',
+                                transition: 'all 0.2s ease'
+                            }}
+                            onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+                            onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+                        >
+                            <Heart size={18} fill="white" /> {post.type === 'wish' ? 'Grant Wish' : 'Like'}
+                        </button>
+                    </div>
+                </div>
+                )
+                            })}
+            </div>
+        </div >
+
+            {/* Right Sidebar (Ads & Contacts) */ }
+            < div className = "sidebar right-sidebar" style = {{
+        gridColumn: 'span 3',
+            position: 'sticky',
+                top: '100px',
+                    height: 'calc(100vh - 120px)',
+                        overflowY: 'auto',
+                            paddingLeft: '10px' // Space for scrollbar
+    }
+}>
+    <div className="desktop-only">
+        <AdsWidget />
+    </div>
+                    </div >
+
+
+                </div >
+            </div >
+        </>
+    )
+}
+
+export default Home
